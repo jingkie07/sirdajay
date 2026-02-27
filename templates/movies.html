@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Movies - Now Showing</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        .movies-section { padding: 50px; text-align: center; background-color: #333; color: white; }
+        .tabs { margin-bottom: 30px; font-size: 1.5rem; }
+        .tabs span { margin: 0 20px; cursor: pointer; color: #888; }
+        .tabs .active { color: #ff4500; border-bottom: 3px solid #ff4500; }
+
+        /* Grid para sa 6 ka movies */
+        .movie-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr); /* 3 columns */
+            gap: 30px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .movie-card { background: #444; padding: 15px; border-radius: 10px; transition: 0.3s; }
+        .movie-card:hover { transform: translateY(-5px); border: 1px solid #ff4500; }
+        .movie-card img { width: 100%; height: 350px; object-fit: cover; border-radius: 5px; }
+        .movie-card h3 { margin: 15px 0 5px; font-size: 1.1rem; }
+        .watch-link { color: #ff4500; text-decoration: none; font-weight: bold; display: block; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <nav>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/movies" class="active">Movies</a></li>
+                <li><a href="#">Categories</a></li>
+                <li><a href="#">About</a></li>
+            </ul>
+        </nav>
+        <div class="auth-buttons">
+            <span style="color: white;">Hi, {{ name }}!</span>
+            <div style="width: 30px; height: 30px; background: #bbb; border-radius: 50%; display: inline-block; vertical-align: middle; margin-left: 10px;"></div>
+        </div>
+    </header>
+
+    <main class="movies-section">
+        <div class="tabs">
+            <span class="active">Now Showing</span>
+            <span>Coming Soon</span>
+        </div>
+
+        <div class="movie-grid">
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='babyboss.jpg') }}" alt="Babyboss">
+                <h3>The Boss Baby</h3>
+                <a href="https://www.youtube.com/watch?v=tquIfapGVqs" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='sponge.jpg') }}" alt="Spongebob">
+                <h3>The SpongeBob Movie: Search For SquarePants</h3>
+                <a href="https://www.youtube.com/watch?v=w7t2gyIwvDo" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='demon.jpg') }}" alt="Demon Hunter">
+                <h3>KPop Demon Hunters</h3>
+                <a href="https://www.youtube.com/watch?v=3JTVQTk36R8" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='demon2.jpg') }}" alt="Demon Slayer">
+                <h3>Demon Slayer: Infinity Castle</h3>
+                <a href="https://www.youtube.com/watch?v=x7uLutVRBfI" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='miniions.jpg') }}" alt="Minions">
+                <h3>Minions: The Rise of Gru</h3>
+                <a href="https://www.youtube.com/watch?v=2OFBOidtfWI" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+
+            <div class="movie-card">
+                <img src="{{ url_for('static', filename='minions2.jpg') }}" alt="Despicable Me">
+                <h3>Despicable Me</h3>
+                <a href="https://www.youtube.com/watch?v=zzCZ1W_CUoI" target="_blank" class="watch-link">Watch Trailer</a>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>
